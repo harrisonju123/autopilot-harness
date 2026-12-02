@@ -1,0 +1,17 @@
+{
+  "source": {
+    "project": "GameProject",
+    "job": 437,
+    "event": 3311,
+    "date": "2026-11-30",
+    "stored_question": "Lossless reconstruction from the recorded worker question and notification command using the H028 producer format."
+  },
+  "task": "F045",
+  "result": {
+    "status": "blocked",
+    "summary": "Resolved all three merge conflicts, preserving main\u2019s names and F045\u2019s GM staff. Role checks pass; weekly-lab checksum repair requires additional owned paths.",
+    "question": "May I refresh the six weekly scenarios, snapshots and baselines, preserving seeds and verifying unchanged outcome distributions?\nRecommendation: Grant ownership of the listed weekly-lab JSON paths.\nOwned paths needed: data/scenarios/week/*.json, data/scenarios/week/snapshots/*.json, data/scenarios/week/baselines/*.json"
+  },
+  "stored_question": "Answer with: python3 ~/'Library/Application Support/Autopilot/releases/76cc67542dd1/harness/autopilot.py' --config ~/game-project/autopilot/config.json answer F045 --accept-recommendation\nWorker question: May I refresh the six weekly scenarios, snapshots and baselines, preserving seeds and verifying unchanged outcome distributions?\nRecommendation: Grant ownership of the listed weekly-lab JSON paths.\nOwned paths needed: data/scenarios/week/*.json, data/scenarios/week/snapshots/*.json, data/scenarios/week/baselines/*.json",
+  "event": "BLOCKED: python3 ~/'Library/Application Support/Autopilot/releases/76cc67542dd1/harness/autopilot.py' --config ~/game-project/autopilot/config.json answer F045 --accept-recommendation | Worker question: May I refresh the six weekly scenarios, snapshots and baselines, preserving seeds and verifying unchanged outcome distributions? Recommendation: Grant ownership of the listed weekly-lab JSON paths. Owned paths needed: data/scenarios/week/*.json, data/scenarios/week/snapshots/*.json, data/scenarios/week/baselines/*.json"
+}

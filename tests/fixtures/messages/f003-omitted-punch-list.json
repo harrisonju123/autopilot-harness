@@ -1,0 +1,273 @@
+{
+  "source": {
+    "project": "game-project",
+    "job": 333,
+    "date": "2026-11-30",
+    "prior": "Reconstructed from earlier finished review findings using prior_context stable IDs; job 333 predates saved review_context.json."
+  },
+  "task": "F003",
+  "review": {
+    "verdict": "approve",
+    "reviewed_sha": "0b0010b1b8f57388ab7d0f6f457a2c74d6671587",
+    "summary": "Approved. Every F003 criterion is met at 0b0010b, verified with fresh checks and my own headless-browser walkthroughs.\n\n- **Scope:** Only owned paths changed. Root `npm run check` adds web typecheck, web tests and a production bundle audit; the engine, data and importer checks are unchanged.\n- **Setup and persistence:**\n  - Pro with full control and college with mostly delegated both completed by keyboard through to Review.\n  - Pro showed all 16 owners as You. College delegated 9 to named fictional staff; staff roles the team lacks stayed with You, with a note saying why.\n  - An owner change made by select typeahead survived a reload and was written into the saved delegation.\n- **Delegation and queue:** Changing an owner on the board and committing with Ctrl+Enter moved \"Starter unavailable\" from the staff coach to \"Your queue\". A forced `QuotaExceededError` left the stored save byte-identical, kept the draft, focused the alert, and returned focus to the select on Escape. Retrying saved the change.\n- **Palette and density:**\n  - Ctrl+K and `/` open the palette with focus in the input.\n  - Searching a fictional surname and pressing Enter opened that player's profile.\n  - Toggle density changed row height from 40 px to 28 px and was persisted.\n- **Honest data:**\n  - Teams come only through the shared pack contract (`loadPack`/`contractWorld`). Every name is tagged Fictional and ratings carry provenance.\n  - With the bundled pack returning 404, the shell showed \"No data pack is loaded\" plus the HTTP 404 detail.\n  - A synthetic pack with one team's roster removed showed \"Roster: not in this data pack\" with the pack ID, and \"Staff: not in this data pack\" on the delegation step.\n  - A corrupt save, an unknown path and an invalid ID each gave an explicit error or not-found state.\n- **Match lab:** Runs in a worker and is clearly labeled as a movement lab, not a football game.\n- **Blocking performance targets (large roster, 297 players):**\n  - Virtualization: only 32\u201356 table rows exist in the page at a time.\n  - Layout shift: every shift came within 500 ms of real input; no unexpected shift.\n  - Long tasks: the machine's load average was about 35, so wall-clock long tasks were inflated. A Chrome trace showed no main-thread task above 50 ms of CPU time (maximum 49.2 ms).\n- **Other checks:** No external network requests and no console errors in any run. Frame rate, input-to-paint, the wipe check, UX-T08 and UX-T24 are correctly reported as deferred to human playtest.\n- **Cleanup:** All browsers, temporary profiles and servers I started were stopped and removed. Git status was clean and HEAD unchanged at the end.",
+    "findings": [
+      {
+        "severity": "minor",
+        "file": "apps/web/src/screens/Home.tsx",
+        "detail": "The Home roster tile (line 64) shows the pack's rosterCoverage note before checking whether a roster was imported. With a roster-removed pack, the tile reads 'ROSTER \u00b7 NOT IN PACK' under the note '26 generated players; demonstration roster' instead of the not-imported reason. With the committed default pack, every Home shows '37 \u00b7 players in pack' beside the pack's stale note '26 generated players'. The stale 26 is a data-pack inconsistency outside this task's paths."
+      },
+      {
+        "severity": "minor",
+        "file": "apps/web/src/Shell.tsx",
+        "detail": "The 'stored-unreadable' failure text says 'Those packs were skipped; the other packs loaded.' It appears even when the bundled pack 404s and no pack loaded at all, so it claims other packs loaded when none did."
+      }
+    ],
+    "checks": [
+      {
+        "command": "npm ci",
+        "result": "pass",
+        "details": "Installed cleanly; 0 vulnerabilities."
+      },
+      {
+        "command": "npm run check",
+        "result": "pass",
+        "details": "723 shared tests, 32 web tests and the importer checks passed, plus typecheck, data:check and web:build with the bundle audit (fictional pack only, 6 bundled fonts with OFL licenses). My first run was killed by the 10-minute background limit under heavy machine load; the rerun with a long timeout passed in full."
+      },
+      {
+        "command": "python3 -m unittest discover -s tests",
+        "result": "pass",
+        "details": "Ran 11 tests, all OK."
+      },
+      {
+        "command": "tsc -p apps/web; node --test apps/web/test/*.test.mjs; npm run build --workspace @game-project/web",
+        "result": "pass",
+        "details": "Web typecheck passed, 32 of 32 web tests passed, and the production bundle check passed."
+      },
+      {
+        "command": "Headless walkthrough: pro career, full control (chrome-headless-shell over CDP, local server serving the built app)",
+        "result": "pass",
+        "details": "Keyboard setup through Review. All 16 owners shown as You; save created. Home, navigation, the g q queue routing table and the g b board all rendered. No external requests or console errors."
+      },
+      {
+        "command": "Headless walkthrough: college career, mostly delegated, refused save, routes",
+        "result": "pass",
+        "details": "9 of 16 responsibilities delegated. Typeahead owner change survived a reload and was saved. Forced QuotaExceededError left the save unchanged, kept the draft, focused the alert and restored focus on Escape; the retry committed. Corrupt save, unknown path and invalid ID showed proper error or not-found states."
+      },
+      {
+        "command": "Headless walkthrough: board commit, palette, density, match lab",
+        "result": "pass",
+        "details": "Committed reassignment updated queue routing. Palette searched, then Enter opened the player profile. Density toggle changed rows from 40 px to 28 px and persisted. Lab replay ran in a worker with no errors."
+      },
+      {
+        "command": "Headless trace on a 297-player roster loaded through the file input",
+        "result": "pass",
+        "details": "32\u201356 table rows in the page at a time. Every layout shift came within 500 ms of input. Load average was about 35, so wall-clock long tasks were inflated; the trace showed no main-thread task above 50 ms of CPU time (maximum 49.2 ms)."
+      },
+      {
+        "command": "No-pack state (bundled pack returns 404) and missing-roster pack",
+        "result": "pass",
+        "details": "Explicit 'No data pack is loaded' notice with the HTTP 404 detail. Roster and staff show 'not in this data pack' with the pack reference."
+      },
+      {
+        "command": "git status --porcelain / git rev-parse HEAD",
+        "result": "pass",
+        "details": "Clean; HEAD still 0b0010b. Build output is gitignored. All browsers and servers I started are gone."
+      },
+      {
+        "command": "Frame rate, input-to-paint, wipe, UX-T08, UX-T24",
+        "result": "not_run",
+        "details": "Deferred to human playtest under the operator decision; not blocking."
+      }
+    ],
+    "lessons": [
+      "Under heavy machine load, wall-clock long-task durations are inflated by CPU contention. Capture a devtools.timeline trace and judge long tasks by RunTask tdur (thread CPU time) on CrRendererMain instead.",
+      "The default 10-minute background Bash limit can kill `npm run check` under load; the killed run shows engine test files failing with 'Promise resolution is still pending'. That is an artifact: rerun with a long timeout.",
+      "Under load the bundled 15 MB fictional pack can take more than 15 s to parse in its worker; browser drivers need waits of 60 s or more before pack-dependent selectors appear.",
+      "With CDP Input.dispatchKeyEvent, keys not in the driver's key map (such as PageDown) must be sent with no text, or CDP rejects the event with 'Invalid text parameter'."
+    ]
+  },
+  "prior": [
+    {
+      "detail": "Secondary player profiles force Overview and ignore every tab selection. Secondary rosters similarly ignore sorting and position filters. Handler probes confirmed these visible controls perform no action. Implement independent pane view state and functional controls as required by ux-spec \u00a73.3.",
+      "file": "apps/web/src/screens/People.tsx:55",
+      "severity": "major",
+      "id": "R37-F1",
+      "status": "unresolved"
+    },
+    {
+      "detail": "localFilter initializes from the URL only once. When Back restores another filter while RosterScreen remains mounted, the effect writes the stale input back into the restored URL. A probe restoring an unfiltered URL retained '03' and wrote filter=03 again. SearchScreen has the same pattern. Synchronize navigation changes without treating them as user edits.",
+      "file": "apps/web/src/screens/TeamScreens.tsx:103",
+      "severity": "major",
+      "id": "R37-F2",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Draft persistence is restricted to the primary pane although the secondary delegation board remains editable. Changing an owner beside and reloading loses the draft: the probe showed the coach assignment reverting to You, with no stored draft. Share and persist draft state across both board instances.",
+      "file": "apps/web/src/screens/Board.tsx:42",
+      "severity": "major",
+      "id": "R37-F3",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Search indexing discards KnownValue provenance when constructing names, positions and roles. A valid pack containing estimated name/position values produced a plain name and 'QB' with no '~', estimate label or method. The palette and global search therefore present estimates like sourced facts, violating UX-T21. Preserve provenance in search rendering and other displayName-based views.",
+      "file": "apps/web/src/search.ts:80",
+      "severity": "major",
+      "id": "R37-F4",
+      "status": "unresolved"
+    },
+    {
+      "detail": "The palette builds its index and executes searches synchronously during React rendering. ux-spec \u00a73.2 explicitly requires indexing off the UI thread. The fixture-only walkthrough also does not demonstrate UX-T07 at the specified scale. Move indexing/search behind a worker and record production-browser measurements.",
+      "file": "apps/web/src/Palette.tsx:42",
+      "severity": "major",
+      "id": "R37-F5",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Malformed percent encoding such as '/%' reaches the not-found route, then decodeURIComponent throws URIError outside any error boundary. Render the raw path or use guarded decoding so invalid addresses show the promised not-found state.",
+      "file": "apps/web/src/App.tsx:82",
+      "severity": "minor",
+      "id": "R37-F6",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Swapping panes discards both panes\u2019 query state. The callback reconstructs URLs from screen paths only. Executing it with primary tab=stats and secondary tab=ratings removes both tab parameters; roster filters, sorts and comparison IDs are likewise lost. Swap the complete pane URLs, including their view parameters.",
+      "file": "apps/web/src/Shell.tsx:228",
+      "severity": "major",
+      "id": "R56-F1",
+      "status": "unresolved"
+    },
+    {
+      "detail": "History restoration saves only primary-pane scroll and an unscoped focus key. With the same roster in both panes, navigating from a secondary row and going Back restores focus to the first matching row in the primary pane. Secondary scroll is never captured or restored. Persist scroll per pane and scope focus restoration to the originating pane to meet UX-T14.",
+      "file": "apps/web/src/Shell.tsx:200",
+      "severity": "major",
+      "id": "R56-F2",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Save loading matches packs by ID and version but ignores snapshotDate, although the shared DataPackReference pins all three. Executing the candidate predicate accepted a pack with a different snapshot date. packKey also permits that pack to replace the original locally. Require the complete reference so an existing career cannot silently reopen against a different snapshot.",
+      "file": "apps/web/src/Shell.tsx:78",
+      "severity": "major",
+      "id": "R56-F3",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Search entries discard IdentityOrigin. A simulated player produces an ordinary name/team/position result without a simulated label; estimated-value notes do not cover identity origin. In a personal pack containing real and generated people, palette and search results therefore present them identically. Preserve and render origin labels for players, coaches and teams, including comparison-tray labels, as required by UX-T21 and ux-spec \u00a75.1.",
+      "file": "apps/web/src/search/index.ts:99",
+      "severity": "major",
+      "id": "R56-F4",
+      "status": "unresolved"
+    },
+    {
+      "detail": "The team-page Staff card renders only coach name and role, and LeagueScreen renders team names without origin labels. Independent probes using valid packs confirmed that changing these identities to simulated leaves both rendered element trees identical. These surfaces therefore conceal simulated identities, violating UX-T21. Preserve origin labels beside identities here as in the palette and tray.",
+      "file": "apps/web/src/screens/TeamScreens.tsx:73",
+      "severity": "major",
+      "id": "R64-F1",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Closing the secondary pane always focuses #main instead of the control that opened it. Open a player beside a focused roster row, move into the secondary pane, then press Escape: closeBeside schedules focus on the primary region and loses the invoking row. Preserve and restore the invoker to meet UX-T09.",
+      "file": "apps/web/src/Shell.tsx:236",
+      "severity": "major",
+      "id": "R64-F2",
+      "status": "unresolved"
+    },
+    {
+      "detail": "The focused row index is not reconciled when filtering reduces the roster. After focusing row 24 and filtering to one player, the remaining row and its player link both have tabIndex=-1. Normal Tab navigation consequently skips the row-opening target and reaches its Why button instead. Clamp or reset the roving index when the visible rows change.",
+      "file": "apps/web/src/screens/TeamScreens.tsx:239",
+      "severity": "minor",
+      "id": "R64-F3",
+      "status": "unresolved"
+    },
+    {
+      "detail": "TeamScreen converts the best overall directly with String(best.overall.value), discarding estimated provenance. A validated pack containing inferred overall ratings rendered 'Top overall in pack: 99' and visible '99', without '~' or an estimate label. Preserve the estimate marker and expose its basis here to meet UX-T21 and the honest-data criterion.",
+      "file": "apps/web/src/screens/TeamScreens.tsx:97",
+      "severity": "major",
+      "id": "R277-F1",
+      "status": "unresolved"
+    },
+    {
+      "detail": "UX-T10 requires every displayed rating to open Why? in one action. GroupBand renders six rating chips inside noninteractive sections with zero Why? controls; CompareScreen likewise renders overall ratings as plain table strings without explanation controls. RatingChip itself supplies no interaction. Add keyboard-accessible explanations on these surfaces.",
+      "file": "apps/web/src/screens/TeamScreens.tsx:144",
+      "severity": "major",
+      "id": "R277-F2",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Required validation remains incomplete: the walkthrough leaves M4 active/selected states, M7 art-failure fallbacks, M12 performance and the UX-T20 CVD check unverified. Its palette next-frame p95 is 107 ms, above the applicable 100 ms performance limit. The polish bar explicitly makes must-pass items approval requirements; complete these checks and resolve any failures before claiming acceptance.",
+      "file": "docs/playtests/f003-shell-walkthrough.md",
+      "severity": "major",
+      "id": "R277-F3",
+      "status": "unresolved"
+    },
+    {
+      "detail": "M12 remains explicitly partial, with no passing verification of 60 fps and input-to-paint below 100 ms. polish-bar.md makes an unverified must-pass item approval-blocking and provides no environment exception. Obtain valid performance evidence and address any failures before approval.",
+      "file": "docs/playtests/f003-shell-walkthrough.md:101",
+      "severity": "major",
+      "id": "R293-F1",
+      "status": "unresolved"
+    },
+    {
+      "detail": "RosterScreen renders every entry through rows.map without virtualization. I loaded a 333-player fictional fixture and confirmed 333 DOM rows. components.md \u00a73 explicitly requires virtualization above 200 rows; a small bundled roster or a successful stress sort does not satisfy that requirement. Implement windowing while preserving keyboard navigation and sticky table elements.",
+      "file": "apps/web/src/screens/TeamScreens.tsx:338",
+      "severity": "major",
+      "id": "R293-F2",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Expanded palette groups become unbounded here, and Palette.tsx mounts every result and portrait. With the bundled pack, querying @veyra and clicking Show 687 more players produced a 255 ms main-thread long task. Expanding all 11,026 players made the page unresponsive for over a minute. Bound or virtualize expanded results and generate art only for visible options. This violates the blocking long-task limit.",
+      "file": "apps/web/src/search/index.ts:237",
+      "severity": "major",
+      "id": "R310-F1",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Pointer activation of a non-focusable option loses combobox focus. Reproduced with both Show more and the disabled Continue result: document.activeElement became BODY, and Escape did not close the palette. Its Escape handler only receives events inside the dialog, while global shortcuts return when a modal exists. Preserve focus during option activation or explicitly restore it within the palette.",
+      "file": "apps/web/src/Palette.tsx:238",
+      "severity": "major",
+      "id": "R310-F2",
+      "status": "unresolved"
+    },
+    {
+      "detail": "Pack-import failures are invisible while a career is open. Reproduced through the palette\u2019s \u201cLoad data pack file\u201d action using malformed JSON: the screen remained unchanged, with no alert, status message or filename. Returning to the title immediately displayed the stored parsing error. loadPackText records packFailure, but the normal Shell never renders PackFailureList. Display an accessible failure notice on this entry path, including local-storage failures. This fails the required clear error states and UX-T22.",
+      "file": "apps/web/src/Shell.tsx:394",
+      "severity": "major",
+      "id": "R314-F1",
+      "status": "unresolved"
+    },
+    {
+      "detail": "A refused save write crashes the entire career shell. Reproduced by throwing QuotaExceededError for fu.save.v1.* writes, changing a delegation owner and committing with Ctrl+Enter: #root becomes empty instead of showing a recoverable save error. persistCareer runs inside the setCareer updater without error handling, outside the pane error boundary. Handle persistence failure before completing the commit, preserve the existing save and draft, and display an accessible recovery notice. This violates the required error-state coverage and UX-T22.",
+      "file": "apps/web/src/session.tsx:68",
+      "severity": "major",
+      "id": "R316-F1",
+      "status": "unresolved"
+    },
+    {
+      "severity": "minor",
+      "file": "apps/web/src/state.tsx",
+      "detail": "The hidden pack file input (line ~275, class visually-hidden: position absolute with no top/left) sits at y=720\u2013721. That makes the document scrollable by 1 px on every screen (scrollHeight is the viewport height + 1 at 1280\u00d7720 and 1920\u00d71080), so wheel or keyboard scrolling outside a pane nudges the whole shell up 1 px. This is not a UX-T19 failure (that target covers horizontal scroll only), but the walkthrough's '0 page overflow' claim measured the horizontal axis only. Fix by anchoring .visually-hidden (e.g. top:0; left:0) or by giving the input a hidden container.",
+      "id": "R318-F1",
+      "status": "unresolved"
+    },
+    {
+      "severity": "minor",
+      "file": "apps/web/src/Shell.tsx",
+      "detail": "When the bundled pack fetch fails (HTTP 404) and no other pack exists, the failure notice is titled 'Some stored packs could not be read' and says 'the other packs loaded'. There are no other packs, so this wording is misleading. The 'No data pack is loaded' state below it is correct.",
+      "id": "R318-F2",
+      "status": "unresolved"
+    },
+    {
+      "severity": "minor",
+      "file": "apps/web/src/screens/Setup.tsx",
+      "detail": "The \u2318\u21b5 advance handler is attached to the .setup container's onKeyDown, so it does nothing while focus is on the document body (for example right after a reload on any setup step). The button advertises \u2318\u21b5 unconditionally; a window-level handler would match the in-career SaveKeys behaviour.",
+      "id": "R318-F3",
+      "status": "unresolved"
+    },
+    {
+      "severity": "minor",
+      "file": "apps/web/src/screens/Home.tsx",
+      "detail": "The Home roster tile shows '37 \u00b7 Roster \u00b7 players in pack' next to the pack's rosterCoverage note '26 generated players; demonstration roster'. The note is stale data inside the committed fictional pack (outside this task's owned paths), but displaying both side by side contradicts itself. Worth a follow-up in the data pack.",
+      "id": "R318-F4",
+      "status": "unresolved"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "source": {
+    "project": "GameProject",
+    "job": 432,
+    "event": 3368,
+    "date": "2026-11-30",
+    "stored_question": "Lossless reconstruction from the recorded worker question and notification command using the H028 producer format."
+  },
+  "task": "SPLIT-F032-01",
+  "result": {
+    "status": "blocked",
+    "summary": "Fixed R404-F1 and preserved the candidate labs implementation. Functional, parity and build checks pass; shared-shell M12 layout shift blocks acceptance.",
+    "question": "Can the supervisor assign shared shell/guide and pack-loading ownership to repair the reproduced cold-load M12 layout shift before accepting this task?"
+  },
+  "stored_question": "Answer with: python3 ~/'Library/Application Support/Autopilot/releases/76cc67542dd1/harness/autopilot.py' --config ~/game-project/autopilot/config.json answer SPLIT-F032-01 \"ANSWER\"\nWorker question: Can the supervisor assign shared shell/guide and pack-loading ownership to repair the reproduced cold-load M12 layout shift before accepting this task?",
+  "event": "BLOCKED: python3 ~/'Library/Application Support/Autopilot/releases/76cc67542dd1/harness/autopilot.py' --config ~/game-project/autopilot/config.json answer SPLIT-F032-01 \"ANSWER\" | Worker question: Can the supervisor assign shared shell/guide and pack-loading ownership to repair the reproduced cold-load M12 layout shift before accepting this task?"
+}
